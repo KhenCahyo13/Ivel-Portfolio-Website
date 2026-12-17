@@ -19,13 +19,13 @@ const HomeContact = () => (
                         Got an idea to test or a product to fix?
                     </p>
                 </div>
-                <Separator orientation='vertical' className='mx-8' />
+                <Separator orientation="vertical" className="mx-8" />
                 <div className="flex flex-1 items-center gap-x-2">
                     {contactLinks.map((contact) => (
                         <a
                             key={contact.label}
                             href={contact.href}
-                            className="flex flex-col w-full items-center gap-y-1 rounded-xl bg-card px-4 py-2 transition duration-200 hover:bg-muted"
+                            className="flex w-full flex-col items-center gap-y-1 rounded-xl bg-card px-4 py-2 transition duration-200 hover:bg-muted"
                         >
                             <contact.icon className="size-5 text-primary" />
                             <p className="font-apple text-xs font-medium text-primary">

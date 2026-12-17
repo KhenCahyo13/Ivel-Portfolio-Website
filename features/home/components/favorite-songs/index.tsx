@@ -1,9 +1,6 @@
 'use client';
 
-import {
-    IconArrowUpLeft,
-    IconPlayerPlayFilled,
-} from '@tabler/icons-react';
+import { IconArrowUpLeft, IconPlayerPlayFilled } from '@tabler/icons-react';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';

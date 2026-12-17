@@ -15,12 +15,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
         <html
             lang="en"
-            className={cn(
-                'h-full',
-                'antialiased',
-                'font-sans',
-                inter.variable
-            )}
+            className={cn('h-full', 'antialiased', 'font-sans', inter.variable)}
         >
             <body className="flex min-h-screen flex-col gap-y-6 px-4 py-4 md:px-12 lg:px-24">
                 <Navbar />

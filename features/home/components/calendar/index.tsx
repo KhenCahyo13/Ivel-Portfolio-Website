@@ -1,7 +1,7 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { calendarTask } from "../../data";
-import { cn } from "cn";
-import { formatCalendarStatus } from "@/lib/sentences";
+import { Card, CardContent } from '@/components/ui/card';
+import { calendarTask } from '../../data';
+import { cn } from 'cn';
+import { formatCalendarStatus } from '@/lib/sentences';
 
 const HomeCalendar = () => (
     <Card className="flex-1">

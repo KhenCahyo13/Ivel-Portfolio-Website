@@ -17,9 +17,7 @@ export const CardSection = ({ title, icon, children }: CardSectionProps) => (
                     <p className="text-[13px] font-semibold">{title}</p>
                 </div>
             </div>
-            <div className='mt-6'>
-                {children}
-            </div>
+            <div className="mt-6">{children}</div>
         </CardContent>
     </Card>
 );

@@ -1,4 +1,4 @@
-import { TablerIcon } from "@tabler/icons-react";
+import { TablerIcon } from '@tabler/icons-react';
 
 export interface Contact {
     icon: TablerIcon;
