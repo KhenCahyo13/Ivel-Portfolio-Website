@@ -10,7 +10,7 @@ const HomeCalendar = () => (
                 <p className="font-apple font-semibold tracking-widest text-destructive">
                     THURSDAY
                 </p>
-                <span className="text-5xl font-medium">17</span>
+                <span className="text-4xl font-medium md:text-5xl">17</span>
             </div>
             <div className="my-4 flex flex-col gap-y-3">
                 {calendarTask.map((task) => (

@@ -52,13 +52,13 @@ const HomeFavoriteSongs = () => (
                     <div className="flex flex-1 items-center justify-between">
                         <div className="flex flex-col gap-y-1">
                             <p className="font-medium">Playlist</p>
-                            <p className="text-3xl font-bold">Favorite Songs</p>
+                            <p className="text-2xl font-bold md:text-3xl">Favorite Songs</p>
                             <p className="text-[13px] text-muted-foreground">
                                 Khen Cahyo - 28 Songs
                             </p>
                         </div>
-                        <Button className="size-12" size="icon-lg">
-                            <IconPlayerPlayFilled className="size-5" />
+                        <Button className="md:size-12" size="icon-lg">
+                            <IconPlayerPlayFilled className="size-4 md:size-5" />
                         </Button>
                     </div>
                 </div>

@@ -7,7 +7,7 @@ import { Separator } from '@/components/ui/separator';
 const HomeContact = () => (
     <Card>
         <CardContent>
-            <div className="flex items-center">
+            <div className="flex flex-col md:flex-row md:items-center">
                 <div className="flex flex-col items-center gap-y-2">
                     <Avatar className="size-14">
                         <AvatarImage src={assets.profilePictures.khen} />
@@ -19,7 +19,10 @@ const HomeContact = () => (
                         Got an idea to test or a product to fix?
                     </p>
                 </div>
-                <Separator orientation="vertical" className="mx-8" />
+                <Separator
+                    orientation="vertical"
+                    className="my-6 md:mx-8 md:my-0 data-vertical:h-px data-vertical:w-full md:data-vertical:h-auto md:data-vertical:w-px"
+                />
                 <div className="flex flex-1 items-center gap-x-2">
                     {contactLinks.map((contact) => (
                         <a
