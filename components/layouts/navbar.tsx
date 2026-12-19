@@ -1,6 +1,6 @@
 'use client';
 
-import { IconMoon } from '@tabler/icons-react';
+import { IconMoon, IconSun } from '@tabler/icons-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -44,6 +44,16 @@ const isActive = (pathname: string, href: string) =>
         : href.startsWith('/') &&
           (pathname === href || pathname.startsWith(`${href}/`));
 
+const toggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+
+    try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+        // Storage can be unavailable (private mode); the toggle still works.
+    }
+};
+
 export const Navbar = () => {
     const pathname = usePathname();
 
@@ -52,10 +62,12 @@ export const Navbar = () => {
             <Button
                 variant="outline"
                 aria-label="Toggle theme"
+                onClick={toggleTheme}
                 className="size-11 shrink-0 text-muted-foreground shadow-lg"
                 size="icon-lg"
             >
-                <IconMoon className="size-4.5" />
+                <IconMoon className="size-4.5 dark:hidden" />
+                <IconSun className="hidden size-4.5 dark:block" />
             </Button>
             <nav
                 aria-label="Main"

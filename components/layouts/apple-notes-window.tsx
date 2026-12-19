@@ -37,7 +37,7 @@ export const AppleNotesWindow = ({
     return (
         <section
             aria-label={title}
-            className="flex max-h-[calc(100dvh-var(--page-offset))] w-full flex-1 flex-col overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-muted"
+            className="flex max-h-[calc(100dvh-var(--page-offset))] w-full flex-1 flex-col overflow-hidden rounded-2xl bg-card shadow-lg ring-1 ring-muted"
         >
             {/* Title bar */}
             <header className="grid grid-cols-[1fr_auto_1fr] items-center border-b bg-muted/50 px-5 py-3">
