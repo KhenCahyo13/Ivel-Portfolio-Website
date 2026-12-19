@@ -26,7 +26,7 @@ const About = () => (
                         <p className="text-sm tracking-widest text-muted-foreground uppercase">
                             Fullstack Developer
                         </p>
-                        <h1 className="font-apple text-4xl font-bold leading-snug md:text-5xl">
+                        <h1 className="font-apple text-4xl leading-snug font-bold md:text-5xl">
                             Hey, I&apos;m Khen Cahyo.
                         </h1>
                     </div>

@@ -12,9 +12,9 @@ const HomeCalendar = () => (
                 </p>
                 <span className="text-4xl font-medium md:text-5xl">17</span>
             </div>
-            <div className="my-4 flex flex-col gap-y-3">
+            <ul className="my-4 flex flex-col gap-y-3">
                 {calendarTask.map((task) => (
-                    <div
+                    <li
                         key={task.title}
                         className="flex flex-col gap-y-0.5 border-l-4 pl-3"
                     >
@@ -33,9 +33,9 @@ const HomeCalendar = () => (
                         >
                             {formatCalendarStatus(task.status)}
                         </p>
-                    </div>
+                    </li>
                 ))}
-            </div>
+            </ul>
             <p className="text-[13px] text-muted-foreground">
                 3 tasks available today
             </p>

@@ -23,20 +23,21 @@ const HomeContact = () => (
                     orientation="vertical"
                     className="my-6 md:mx-8 md:my-0 data-vertical:h-px data-vertical:w-full md:data-vertical:h-auto md:data-vertical:w-px"
                 />
-                <div className="flex flex-1 items-center gap-x-2">
+                <ul className="flex flex-1 items-center gap-x-2">
                     {contactLinks.map((contact) => (
-                        <a
-                            key={contact.label}
-                            href={contact.href}
-                            className="flex w-full flex-col items-center gap-y-1 rounded-xl bg-card px-4 py-2 transition duration-200 hover:bg-muted"
-                        >
-                            <contact.icon className="size-5 text-primary" />
-                            <p className="font-apple text-[13px] text-primary">
-                                {contact.label}
-                            </p>
-                        </a>
+                        <li key={contact.label} className="flex-1">
+                            <a
+                                href={contact.href}
+                                className="flex w-full flex-col items-center gap-y-1 rounded-xl bg-card px-4 py-2 transition duration-200 hover:bg-muted"
+                            >
+                                <contact.icon className="size-5 text-primary" />
+                                <span className="font-apple text-[13px] text-primary">
+                                    {contact.label}
+                                </span>
+                            </a>
+                        </li>
                     ))}
-                </div>
+                </ul>
             </div>
         </CardContent>
     </Card>

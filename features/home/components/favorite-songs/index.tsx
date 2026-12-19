@@ -28,13 +28,14 @@ const HomeFavoriteSongs = () => (
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-x-2">
                         <Icon name="spotify" size={20} />
-                        <p className="text-[13px] font-semibold">
+                        <h2 className="text-[13px] font-semibold">
                             Favorite Songs
-                        </p>
+                        </h2>
                     </div>
                     <a
                         href="#"
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-x-2 text-[13px] font-semibold text-secondary-foreground"
                     >
                         Open in Spotify
@@ -52,12 +53,18 @@ const HomeFavoriteSongs = () => (
                     <div className="flex flex-1 items-center justify-between">
                         <div className="flex flex-col gap-y-1">
                             <p className="font-medium">Playlist</p>
-                            <p className="text-2xl font-bold md:text-3xl">Favorite Songs</p>
+                            <h3 className="text-2xl font-bold md:text-3xl">
+                                Favorite Songs
+                            </h3>
                             <p className="text-[13px] text-muted-foreground">
                                 Khen Cahyo - 28 Songs
                             </p>
                         </div>
-                        <Button className="md:size-12" size="icon-lg">
+                        <Button
+                            className="md:size-12"
+                            size="icon-lg"
+                            aria-label="Play Favorite Songs"
+                        >
                             <IconPlayerPlayFilled className="size-4 md:size-5" />
                         </Button>
                     </div>

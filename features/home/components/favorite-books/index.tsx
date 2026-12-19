@@ -4,11 +4,11 @@ import Image from 'next/image';
 
 const HomeFavoriteBooks = () => (
     <CardSection title="Books" icon="appleBook">
-        <div className="flex flex-col gap-y-4 overflow-y-auto md:items-center md:flex-row md:gap-x-8">
+        <div className="flex flex-col gap-y-4 overflow-y-auto md:flex-row md:items-center md:gap-x-8">
             <div className="flex max-w-64 flex-col gap-y-2">
-                <h2 className="font-apple text-2xl font-semibold">
+                <h3 className="font-apple text-2xl font-semibold">
                     Love to Read
-                </h2>
+                </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                     I love reading books, especially those that challenge my
                     perspective and expand my knowledge.

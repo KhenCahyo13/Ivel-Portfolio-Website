@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
             <body className="flex min-h-screen flex-col gap-y-6 px-4 py-4 [--page-offset:8.125rem] md:px-12 lg:px-24">
                 <Navbar />
-                <div className="mt-6 flex flex-1 flex-col">{children}</div>
+                <main className="mt-6 flex flex-1 flex-col">{children}</main>
             </body>
         </html>
     );

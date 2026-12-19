@@ -85,32 +85,41 @@ export const notes: NotesItem[] = [
         id: 'skills',
         title: 'Skills',
         summary: (
-            <div className="grid gap-4 md:grid-cols-2">
-                <div data-sep=", " className="flex items-center gap-x-2">
-                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-400">
+            <ul className="grid gap-4 md:grid-cols-2">
+                <li data-sep=", " className="flex items-center gap-x-2">
+                    <div
+                        aria-hidden
+                        className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-400"
+                    >
                         <IconCheck className="size-4 text-white" />
                     </div>
                     <span className="text-muted-foreground">
                         Project Management
                     </span>
-                </div>
-                <div data-sep=", " className="flex items-center gap-x-2">
-                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-400">
+                </li>
+                <li data-sep=", " className="flex items-center gap-x-2">
+                    <div
+                        aria-hidden
+                        className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-400"
+                    >
                         <IconCheck className="size-4 text-white" />
                     </div>
                     <span className="text-muted-foreground">
                         Idea Validation
                     </span>
-                </div>
-                <div data-sep=", " className="flex items-center gap-x-2">
-                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-400">
+                </li>
+                <li data-sep=", " className="flex items-center gap-x-2">
+                    <div
+                        aria-hidden
+                        className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-400"
+                    >
                         <IconCheck className="size-4 text-white" />
                     </div>
                     <span className="text-muted-foreground">
                         Team Management
                     </span>
-                </div>
-            </div>
+                </li>
+            </ul>
         ),
     },
 ];

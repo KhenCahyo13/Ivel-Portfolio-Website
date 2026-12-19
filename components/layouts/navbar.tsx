@@ -51,12 +51,16 @@ export const Navbar = () => {
         <header className="flex items-center gap-x-3">
             <Button
                 variant="outline"
+                aria-label="Toggle theme"
                 className="size-11 shrink-0 text-muted-foreground shadow-lg"
                 size="icon-lg"
             >
                 <IconMoon className="size-4.5" />
             </Button>
-            <nav className="flex min-w-0 flex-1 justify-center">
+            <nav
+                aria-label="Main"
+                className="flex min-w-0 flex-1 justify-center"
+            >
                 <div className="flex max-w-full scrollbar-none items-center gap-x-1 overflow-x-auto rounded-full border px-2 py-1.5 shadow-lg [-ms-overflow-style:none] sm:gap-x-2 sm:px-3 [&::-webkit-scrollbar]:hidden">
                     {menus.map((menu) => {
                         const active = isActive(pathname, menu.href);

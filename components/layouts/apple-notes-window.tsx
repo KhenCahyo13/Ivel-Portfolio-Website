@@ -35,7 +35,10 @@ export const AppleNotesWindow = ({
     const [activeId, setActiveId] = useState(notes[0]?.id);
 
     return (
-        <div className="flex max-h-[calc(100dvh-var(--page-offset))] w-full flex-1 flex-col overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-muted">
+        <section
+            aria-label={title}
+            className="flex max-h-[calc(100dvh-var(--page-offset))] w-full flex-1 flex-col overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-muted"
+        >
             {/* Title bar */}
             <header className="grid grid-cols-[1fr_auto_1fr] items-center border-b bg-muted/50 px-5 py-3">
                 <div className="flex items-center gap-x-4">
@@ -88,39 +91,41 @@ export const AppleNotesWindow = ({
                                     <p className="font-apple text-xs font-medium text-muted-foreground">
                                         {group.title}
                                     </p>
-                                    {group.folders.map((folder) => (
-                                        <div
-                                            key={folder.name}
-                                            className={cn(
-                                                'flex min-w-52 items-center gap-x-2 rounded-md px-2 py-2',
-                                                folder.selected &&
-                                                    'bg-primary/15'
-                                            )}
-                                        >
-                                            <IconFolderFilled
+                                    <ul className="flex flex-col gap-y-2.5">
+                                        {group.folders.map((folder) => (
+                                            <li
+                                                key={folder.name}
                                                 className={cn(
-                                                    'size-4',
-                                                    folder.selected
-                                                        ? 'text-primary'
-                                                        : 'text-muted-foreground'
-                                                )}
-                                            />
-                                            <span
-                                                className={cn(
-                                                    'flex-1 font-apple text-[13px] font-medium',
-                                                    !folder.selected &&
-                                                        'text-muted-foreground'
+                                                    'flex min-w-52 items-center gap-x-2 rounded-md px-2 py-2',
+                                                    folder.selected &&
+                                                        'bg-primary/15'
                                                 )}
                                             >
-                                                {folder.name}
-                                            </span>
-                                            {folder.count !== undefined && (
-                                                <span className="text-xs text-muted-foreground">
-                                                    {folder.count}
+                                                <IconFolderFilled
+                                                    className={cn(
+                                                        'size-4',
+                                                        folder.selected
+                                                            ? 'text-primary'
+                                                            : 'text-muted-foreground'
+                                                    )}
+                                                />
+                                                <span
+                                                    className={cn(
+                                                        'flex-1 font-apple text-[13px] font-medium',
+                                                        !folder.selected &&
+                                                            'text-muted-foreground'
+                                                    )}
+                                                >
+                                                    {folder.name}
                                                 </span>
-                                            )}
-                                        </div>
-                                    ))}
+                                                {folder.count !== undefined && (
+                                                    <span className="text-xs text-muted-foreground">
+                                                        {folder.count}
+                                                    </span>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                             ))}
                         </div>
@@ -155,28 +160,34 @@ export const AppleNotesWindow = ({
                                 {notes.length} notes
                             </span>
                         </div>
-                        <div className="flex flex-col gap-y-1">
+                        <ul className="flex flex-col gap-y-1">
                             {notes.map((note) => (
-                                <a
-                                    key={note.id}
-                                    href={`#${note.id}`}
-                                    onClick={() => setActiveId(note.id)}
-                                    className={cn(
-                                        'flex flex-col items-start gap-y-1 rounded-md px-4 py-2.5 text-left',
-                                        note.id === activeId
-                                            ? 'bg-primary/15'
-                                            : 'hover:bg-muted'
-                                    )}
-                                >
-                                    <span className="font-apple text-sm font-semibold">
-                                        {note.title}
-                                    </span>
-                                    <div className="line-clamp-1 text-[13px] text-muted-foreground **:inline [&_:has(>svg)]:hidden [&_:is(p,li,h1,h2,h3,h4,div):not(:last-child)]:after:content-['_'] [&_[data-sep]:not(:last-child)]:after:content-[attr(data-sep)] [&_svg]:hidden">
-                                        {note.summary}
-                                    </div>
-                                </a>
+                                <li key={note.id}>
+                                    <a
+                                        href={`#${note.id}`}
+                                        aria-current={
+                                            note.id === activeId
+                                                ? 'location'
+                                                : undefined
+                                        }
+                                        onClick={() => setActiveId(note.id)}
+                                        className={cn(
+                                            'flex flex-col items-start gap-y-1 rounded-md px-4 py-2.5 text-left',
+                                            note.id === activeId
+                                                ? 'bg-primary/15'
+                                                : 'hover:bg-muted'
+                                        )}
+                                    >
+                                        <span className="font-apple text-sm font-semibold">
+                                            {note.title}
+                                        </span>
+                                        <div className="line-clamp-1 text-[13px] text-muted-foreground **:inline [&_:has(>svg)]:hidden [&_:is(p,li,h1,h2,h3,h4,div):not(:last-child)]:after:content-['_'] [&_[data-sep]:not(:last-child)]:after:content-[attr(data-sep)] [&_svg]:hidden">
+                                            {note.summary}
+                                        </div>
+                                    </a>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     </nav>
                 </>
 
@@ -185,6 +196,6 @@ export const AppleNotesWindow = ({
                     {children}
                 </article>
             </div>
-        </div>
+        </section>
     );
 };
