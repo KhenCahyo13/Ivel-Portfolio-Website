@@ -31,7 +31,7 @@ const HomeContact = () => (
                             className="flex w-full flex-col items-center gap-y-1 rounded-xl bg-card px-4 py-2 transition duration-200 hover:bg-muted"
                         >
                             <contact.icon className="size-5 text-primary" />
-                            <p className="font-apple text-xs font-medium text-primary">
+                            <p className="font-apple text-[13px] text-primary">
                                 {contact.label}
                             </p>
                         </a>

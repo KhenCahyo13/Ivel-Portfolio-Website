@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 const HomeFavoriteBooks = () => (
     <CardSection title="Books" icon="appleBook">
-        <div className="flex flex-col gap-y-4 gap-x-8 overflow-y-auto justify-items-center">
+        <div className="flex flex-col gap-y-4 overflow-y-auto md:items-center md:flex-row md:gap-x-8">
             <div className="flex max-w-64 flex-col gap-y-2">
                 <h2 className="font-apple text-2xl font-semibold">
                     Love to Read

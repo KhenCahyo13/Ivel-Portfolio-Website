@@ -9,7 +9,7 @@ const HomeCommand = () => (
                     <IconCommand aria-label="Command" className="size-10" />
                 </div>
                 <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-4 shadow-lg ring-1 ring-muted">
-                    <span className="text-4xl font-semibold">K</span>
+                    <span className="text-4xl font-semibold">I</span>
                 </div>
             </div>
         </CardContent>

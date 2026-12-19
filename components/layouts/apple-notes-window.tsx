@@ -70,111 +70,115 @@ export const AppleNotesWindow = ({
 
             {/* Workspace */}
             <div className="flex min-h-0 flex-1">
-                {showSidebars && (
-                    <>
-                        {/* Folders */}
-                        <aside
-                            aria-label="Notes folders"
-                            className="hidden min-h-0 flex-col justify-between overflow-y-auto border-r bg-muted px-4 pt-6 md:flex"
-                        >
-                            <div className="flex flex-col gap-y-6">
-                                {groups.map((group) => (
-                                    <div
-                                        key={group.title}
-                                        className="flex flex-col gap-y-2.5"
-                                    >
-                                        <p className="font-apple text-xs font-medium text-muted-foreground">
-                                            {group.title}
-                                        </p>
-                                        {group.folders.map((folder) => (
-                                            <div
-                                                key={folder.name}
+                <>
+                    {/* Folders */}
+                    <aside
+                        aria-label="Notes folders"
+                        className={cn(
+                            'hidden min-h-0 flex-col justify-between overflow-y-auto border-r bg-muted px-4 pt-6',
+                            showSidebars && 'md:flex'
+                        )}
+                    >
+                        <div className="flex flex-col gap-y-6">
+                            {groups.map((group) => (
+                                <div
+                                    key={group.title}
+                                    className="flex flex-col gap-y-2.5"
+                                >
+                                    <p className="font-apple text-xs font-medium text-muted-foreground">
+                                        {group.title}
+                                    </p>
+                                    {group.folders.map((folder) => (
+                                        <div
+                                            key={folder.name}
+                                            className={cn(
+                                                'flex min-w-52 items-center gap-x-2 rounded-md px-2 py-2',
+                                                folder.selected &&
+                                                    'bg-primary/15'
+                                            )}
+                                        >
+                                            <IconFolderFilled
                                                 className={cn(
-                                                    'flex min-w-52 items-center gap-x-2 rounded-md px-2 py-2',
-                                                    folder.selected &&
-                                                        'bg-primary/15'
+                                                    'size-4',
+                                                    folder.selected
+                                                        ? 'text-primary'
+                                                        : 'text-muted-foreground'
+                                                )}
+                                            />
+                                            <span
+                                                className={cn(
+                                                    'flex-1 font-apple text-[13px] font-medium',
+                                                    !folder.selected &&
+                                                        'text-muted-foreground'
                                                 )}
                                             >
-                                                <IconFolderFilled
-                                                    className={cn(
-                                                        'size-4',
-                                                        folder.selected
-                                                            ? 'text-primary'
-                                                            : 'text-muted-foreground'
-                                                    )}
-                                                />
-                                                <span
-                                                    className={cn(
-                                                        'flex-1 font-apple text-[13px] font-medium',
-                                                        !folder.selected &&
-                                                            'text-muted-foreground'
-                                                    )}
-                                                >
-                                                    {folder.name}
+                                                {folder.name}
+                                            </span>
+                                            {folder.count !== undefined && (
+                                                <span className="text-xs text-muted-foreground">
+                                                    {folder.count}
                                                 </span>
-                                                {folder.count !== undefined && (
-                                                    <span className="text-xs text-muted-foreground">
-                                                        {folder.count}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        ))}
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="flex items-center gap-x-3 border-t pt-3 pb-4">
-                                <Avatar className="size-9">
-                                    <AvatarImage src={account.avatar} />
-                                </Avatar>
-                                <div className="flex flex-col gap-y-0.5">
-                                    <p className="font-apple text-[13px] font-medium">
-                                        {account.name}
-                                    </p>
-                                    <span className="text-xs text-muted-foreground">
-                                        {notes.length} notes
-                                    </span>
+                                            )}
+                                        </div>
+                                    ))}
                                 </div>
-                            </div>
-                        </aside>
-
-                        {/* Note list */}
-                        <nav
-                            aria-label="Notes"
-                            className="hidden min-h-0 w-72 shrink-0 flex-col gap-y-5 overflow-y-auto border-r bg-muted/50 px-4 pt-6 md:flex"
-                        >
-                            <div className="flex items-center justify-between">
-                                <p className="font-apple font-semibold">
-                                    {listTitle}
+                            ))}
+                        </div>
+                        <div className="flex items-center gap-x-3 border-t pt-3 pb-4">
+                            <Avatar className="size-9">
+                                <AvatarImage src={account.avatar} />
+                            </Avatar>
+                            <div className="flex flex-col gap-y-0.5">
+                                <p className="font-apple text-[13px] font-medium">
+                                    {account.name}
                                 </p>
                                 <span className="text-xs text-muted-foreground">
                                     {notes.length} notes
                                 </span>
                             </div>
-                            <div className="flex flex-col gap-y-1">
-                                {notes.map((note) => (
-                                    <a
-                                        key={note.id}
-                                        href={`#${note.id}`}
-                                        onClick={() => setActiveId(note.id)}
-                                        className={cn(
-                                            'flex flex-col items-start gap-y-1 rounded-md px-4 py-2.5 text-left',
-                                            note.id === activeId
-                                                ? 'bg-primary/15'
-                                                : 'hover:bg-muted'
-                                        )}
-                                    >
-                                        <span className="font-apple text-sm font-semibold">
-                                            {note.title}
-                                        </span>
-                                        <div className="line-clamp-1 text-xs text-muted-foreground [&_*]:inline [&_:has(>svg)]:hidden [&_:is(p,li,h1,h2,h3,h4,div):not(:last-child)]:after:content-['_'] [&_[data-sep]:not(:last-child)]:after:content-[attr(data-sep)] [&_svg]:hidden">
-                                            {note.summary}
-                                        </div>
-                                    </a>
-                                ))}
-                            </div>
-                        </nav>
-                    </>
-                )}
+                        </div>
+                    </aside>
+
+                    {/* Note list */}
+                    <nav
+                        aria-label="Notes"
+                        className={cn(
+                            'hidden min-h-0 w-72 shrink-0 flex-col gap-y-5 overflow-y-auto border-r bg-muted/50 px-4 pt-6',
+                            showSidebars && 'md:flex'
+                        )}
+                    >
+                        <div className="flex items-center justify-between">
+                            <p className="font-apple font-semibold">
+                                {listTitle}
+                            </p>
+                            <span className="text-[13px] text-muted-foreground">
+                                {notes.length} notes
+                            </span>
+                        </div>
+                        <div className="flex flex-col gap-y-1">
+                            {notes.map((note) => (
+                                <a
+                                    key={note.id}
+                                    href={`#${note.id}`}
+                                    onClick={() => setActiveId(note.id)}
+                                    className={cn(
+                                        'flex flex-col items-start gap-y-1 rounded-md px-4 py-2.5 text-left',
+                                        note.id === activeId
+                                            ? 'bg-primary/15'
+                                            : 'hover:bg-muted'
+                                    )}
+                                >
+                                    <span className="font-apple text-sm font-semibold">
+                                        {note.title}
+                                    </span>
+                                    <div className="line-clamp-1 text-[13px] text-muted-foreground **:inline [&_:has(>svg)]:hidden [&_:is(p,li,h1,h2,h3,h4,div):not(:last-child)]:after:content-['_'] [&_[data-sep]:not(:last-child)]:after:content-[attr(data-sep)] [&_svg]:hidden">
+                                        {note.summary}
+                                    </div>
+                                </a>
+                            ))}
+                        </div>
+                    </nav>
+                </>
 
                 {/* Note content */}
                 <article className="min-w-0 flex-1 overflow-y-auto scroll-smooth px-6 py-8 md:px-12">

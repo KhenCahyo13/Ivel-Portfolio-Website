@@ -7,7 +7,7 @@ const HomeDeliveredProjects = () => (
                 <div key={index} className="flex items-center justify-between">
                     <div className="flex items-center gap-x-2">
                         <div className="h-2.5 w-2.5 animate-pulse rounded-full bg-indigo-500" />
-                        <span className="text-sm font-semibold">Launch</span>
+                        <span className="text-sm font-medium">Launch</span>
                     </div>
                     <span className="text-sm font-semibold">10</span>
                 </div>
