@@ -25,7 +25,7 @@ const HomeGreeting = () => (
                     the calendar, the board, the playlist. Take your time, click
                     around, and see what you find.
                 </p>
-                <div className="mt-4 flex items-center gap-x-2">
+                <div className="mt-4 flex flex-col gap-y-2 md:flex-row md:items-center md:gap-x-2">
                     <Button size="lg">
                         View Case Studies <IconChevronRight />
                     </Button>
