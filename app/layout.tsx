@@ -17,9 +17,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             lang="en"
             className={cn('h-full', 'antialiased', 'font-sans', inter.variable)}
         >
-            <body className="flex min-h-screen flex-col gap-y-6 px-4 py-4 md:px-12 lg:px-24">
+            <body className="flex min-h-screen flex-col gap-y-6 px-4 py-4 [--page-offset:8.125rem] md:px-12 lg:px-24">
                 <Navbar />
-                <div className="mt-6">{children}</div>
+                <div className="mt-6 flex flex-1 flex-col">{children}</div>
             </body>
         </html>
     );
