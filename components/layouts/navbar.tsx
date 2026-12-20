@@ -18,7 +18,7 @@ const menus = [
     },
     {
         label: 'Work',
-        href: '#',
+        href: '/work',
     },
     {
         label: 'Process',
