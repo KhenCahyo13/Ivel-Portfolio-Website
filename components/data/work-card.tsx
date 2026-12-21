@@ -3,6 +3,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import type { WorkCase } from '@/types/work';
+import Image from 'next/image';
+import { assets } from '@/lib/assets';
 
 const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
     const headingId = useId();
@@ -14,14 +16,21 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                     aria-labelledby={headingId}
                     className="flex flex-col gap-y-6"
                 >
+                    <Image
+                        src={assets.cover.platformMigration}
+                        alt='Platform Migration'
+                        width={2140}
+                        height={480}
+                        className='rounded-2xl'
+                    />
                     <header className="flex flex-col gap-y-2">
                         <div className="flex items-center justify-between">
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-[13px] text-muted-foreground uppercase tracking-widest">
                                 {caseLabel}
                             </p>
                             <time
                                 dateTime={String(year)}
-                                className="text-sm font-semibold text-muted-foreground"
+                                className="text-base font-semibold text-muted-foreground"
                             >
                                 {year}
                             </time>
@@ -34,7 +43,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                         {stages.map(({ label, text, stage }) => (
                             <li key={stage} className="flex flex-col gap-y-4">
                                 <dl className="flex flex-1 flex-col gap-y-2 rounded-lg bg-secondary p-4">
-                                    <dt className="text-muted-foreground">
+                                    <dt className="text-muted-foreground uppercase text-xs tracking-widest">
                                         {label}
                                     </dt>
                                     <dd className="text-base font-medium">
@@ -47,7 +56,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                                         className="h-2"
                                         aria-label={`${stage} stage progress`}
                                     />
-                                    <span className="text-[13px] text-muted-foreground">
+                                    <span className="text-muted-foreground uppercase text-xs tracking-widest">
                                         {stage}
                                     </span>
                                 </div>
@@ -60,7 +69,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                     >
                         {tags.map((tag) => (
                             <li key={tag}>
-                                <Badge variant="outline">{tag}</Badge>
+                                <Badge variant="outline" className='px-3 py-3 text-[13px]'>{tag}</Badge>
                             </li>
                         ))}
                     </ul>

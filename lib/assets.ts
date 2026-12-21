@@ -14,5 +14,6 @@ export const assets = {
     cover: {
         favoriteSongs: '/assets/cover/favorite-songs.jpeg',
         filosofiTeras: '/assets/cover/filosofi-teras.jpg',
+        platformMigration: '/assets/cover/platform-migration.png',
     },
 };
