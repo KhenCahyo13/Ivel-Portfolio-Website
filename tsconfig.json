@@ -28,7 +28,8 @@
         "**/*.tsx",
         ".next/types/**/*.ts",
         ".next/dev/types/**/*.ts",
-        "**/*.mts"
-, "features/process/components/sprint-views"    ],
+        "**/*.mts",
+        "features/process/components/sprint-views"
+    ],
     "exclude": ["node_modules"]
 }
