@@ -9,20 +9,20 @@ const About = () => (
         <AppleNotesWindow
             groups={notesGroups}
             account={{
-                name: 'Khen Cahyo',
-                avatar: assets.profilePictures.khen,
+                name: 'Merryvelliane',
+                avatar: assets.profilePictures.potoo,
             }}
-            listTitle="About Khen Cahyo"
+            listTitle="About Merryvelliane"
             notes={notes}
-            email="khencahyo02@gmail.com"
+            email="merryvelliane@gmail.com"
         >
             <div className="flex flex-col gap-y-10">
                 <section id="about" className="scroll flex flex-col gap-y-6">
                     <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:gap-x-4">
                         <Pop delay={0.3} rotate={-12} className="shrink-0">
                             <Image
-                                src={assets.profilePictures.khen}
-                                alt="Khen Profile Picture"
+                                src={assets.profilePictures.potoo}
+                                alt="Merryvelliane"
                                 width={328}
                                 height={336}
                                 className="h-28 w-28 rounded-xl"
@@ -35,7 +35,7 @@ const About = () => (
                             </p>
                             <h1 className="font-apple text-4xl leading-snug font-bold md:text-5xl">
                                 <SplitText delay={0.5}>
-                                    {"Hey, I'm Khen Cahyo."}
+                                    {"Hey, I'm Merryvelliane."}
                                 </SplitText>
                             </h1>
                         </div>

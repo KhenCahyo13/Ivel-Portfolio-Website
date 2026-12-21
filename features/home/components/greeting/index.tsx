@@ -10,10 +10,10 @@ const HomeGreeting = () => (
             <Stagger className="flex flex-col gap-y-4" delay={0.7}>
                 <h1 className="text-3xl leading-snug font-semibold text-muted-foreground md:text-4xl">
                     <SplitText className="font-bold text-primary" delay={0.1}>
-                        Khen Cahyo
+                        Merryvelliane
                     </SplitText>{' '}
                     <SplitText delay={0.19}>
-                        is a Fullstack Developer Based in
+                        is a Project Manager Based in
                     </SplitText>{' '}
                     <SplitText className="font-bold text-primary" delay={0.46}>
                         Malang, Indonesia
@@ -25,20 +25,23 @@ const HomeGreeting = () => (
                 <StaggerItem>
                     <p className="text-base text-muted-foreground md:text-lg">
                         Welcome to my corner of the web. By day I turn unclear
-                        requests and half-formed ideas into clear, practical
-                        plans that teams can build and deliver with confidence.
+                        requests and half-formed ideas into{' '}
+                        <b>clear, practical plans</b> that teams can build and
+                        deliver with confidence—across HRIS, internal
+                        operational apps, and AI-assisted delivery workflows.
                     </p>
                 </StaggerItem>
                 <StaggerItem>
                     <p className="text-base text-muted-foreground md:text-lg">
                         Everything here is a small widget with something to
                         show: the calendar, the board, the playlist. Take your
-                        time, click around, and see what you find.
+                        time, click around, and see what you find ^^
                     </p>
                 </StaggerItem>
+
                 <StaggerItem className="mt-4 flex flex-col gap-y-2 md:flex-row md:items-center md:gap-x-2">
                     <Button size="lg">
-                        View Case Studies <IconChevronRight />
+                        View Works <IconChevronRight />
                     </Button>
                     <Button variant="outline" size="lg">
                         <IconDownload /> Download CV

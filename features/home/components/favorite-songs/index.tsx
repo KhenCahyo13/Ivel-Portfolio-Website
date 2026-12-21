@@ -15,6 +15,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
+import { songs } from '../../data';
 
 const HomeFavoriteSongs = () => (
     <Card className="gap-0 p-0">
@@ -57,7 +58,7 @@ const HomeFavoriteSongs = () => (
                                 Favorite Songs
                             </h3>
                             <p className="text-[13px] text-muted-foreground">
-                                Khen Cahyo - 28 Songs
+                                Merryvelliane - 24 Songs
                             </p>
                         </div>
                         <Button
@@ -90,10 +91,13 @@ const HomeFavoriteSongs = () => (
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {Array.from({ length: 4 }).map((item, index) => (
+                        {songs.map((item, index) => (
                             <TableRow
                                 key={index}
-                                className="border-0 hover:bg-muted"
+                                className="border-0 hover:bg-muted cursor-pointer"
+                                onClick={() =>
+                                    (window.location.href = item.href)
+                                }
                             >
                                 <TableCell className="text-[13px] font-medium">
                                     {index + 1}
@@ -101,18 +105,18 @@ const HomeFavoriteSongs = () => (
                                 <TableCell>
                                     <div className="flex flex-col gap-y-0.5">
                                         <p className="text-[13px] font-medium">
-                                            I Think They Call This Love
+                                            {item.title}{' '}
                                         </p>
                                         <p className="text-xs text-muted-foreground">
-                                            Elliot James Reay
+                                            {item.artist}
                                         </p>
                                     </div>
                                 </TableCell>
                                 <TableCell className="text-[13px] font-medium">
-                                    12
+                                    {item.plays}
                                 </TableCell>
                                 <TableCell className="text-[13px] font-medium">
-                                    04:30
+                                    {item.duration}
                                 </TableCell>
                             </TableRow>
                         ))}

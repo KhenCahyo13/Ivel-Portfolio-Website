@@ -1,7 +1,7 @@
 import { CardSection } from '@/components/layouts';
-import { assets } from '@/lib/assets';
 import Image from 'next/image';
 import { Stagger, StaggerItem } from '@/components/motion';
+import { bookCovers } from '../../data';
 
 const tilts = [-6, 0, 6];
 
@@ -22,7 +22,7 @@ const HomeFavoriteBooks = () => (
                 gap={0.12}
                 className="flex items-center gap-x-3"
             >
-                {Array.from({ length: 3 }).map((_, index) => (
+                {bookCovers.map((item, index) => (
                     <StaggerItem
                         key={index}
                         className="min-w-0 shrink"
@@ -36,7 +36,7 @@ const HomeFavoriteBooks = () => (
                         }}
                     >
                         <Image
-                            src={assets.cover.filosofiTeras}
+                            src={item}
                             alt="Filosofi Teras Cover"
                             width={760}
                             height={1110}

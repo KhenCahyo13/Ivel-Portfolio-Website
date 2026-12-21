@@ -1,7 +1,6 @@
 export const assets = {
     profilePictures: {
-        khen: '/assets/profile-pictures/khen.png',
-        khenAnime: '/assets/profile-pictures/khen-anime.png',
+        potoo: '/assets/profile-pictures/potoo.jpg',
     },
     logo: {
         notion: '/assets/logo/notion.png',

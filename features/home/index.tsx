@@ -20,11 +20,11 @@ const Home = () => (
                 <Card className="flex-1 p-0">
                     <CardContent className="p-0">
                         <Image
-                            src={assets.profilePictures.khen}
-                            alt="Khen Profile Picture"
-                            width={328}
-                            height={336}
-                            className="h-auto w-full"
+                            src={assets.profilePictures.potoo}
+                            alt="Merryvelliane Profile Picture"
+                            width={1470}
+                            height={1470}
+                            className="h-full w-full object-cover"
                             loading="eager"
                         />
                     </CardContent>

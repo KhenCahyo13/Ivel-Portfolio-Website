@@ -43,7 +43,7 @@ const HomeCalendar = () => (
                 ))}
             </Stagger>
             <p className="text-[13px] text-muted-foreground">
-                3 tasks available today
+                Book my Calendar Now?
             </p>
         </CardContent>
     </Card>

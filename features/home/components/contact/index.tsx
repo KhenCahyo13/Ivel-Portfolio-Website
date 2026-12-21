@@ -12,11 +12,11 @@ const HomeContact = () => (
                 <div className="flex flex-col items-center gap-y-2">
                     <Pop>
                         <Avatar className="size-14">
-                            <AvatarImage src={assets.profilePictures.khen} />
+                            <AvatarImage src={assets.profilePictures.potoo} />
                         </Avatar>
                     </Pop>
                     <p className="font-apple text-lg font-semibold">
-                        Khen Cahyo
+                        Merryvelliane
                     </p>
                     <p className="-mt-1.5 text-[13px] text-muted-foreground">
                         Got an idea to test or a product to fix?

@@ -7,7 +7,7 @@ import { TILE_SIZE, TILES } from './constants';
 
 const Avatar = ({ size }: { size: number }) => (
     <Image
-        src={assets.profilePictures.khen}
+        src={assets.profilePictures.potoo}
         alt=""
         width={size}
         height={size}
@@ -61,7 +61,7 @@ const HomeLocation = () => (
             <div className="absolute bottom-3 left-3 flex max-w-[calc(100%-4rem)] items-center gap-x-2 rounded-2xl bg-white/90 py-2 pr-4 pl-2 shadow-md backdrop-blur @[17rem]:max-w-[calc(100%-7rem)]">
                 <Avatar size={32} />
                 <div className="min-w-0 leading-tight text-neutral-900">
-                    <p className="truncate font-semibold">Khen Cahyo</p>
+                    <p className="truncate font-semibold">Merryvelliane</p>
                     <p className="truncate text-xs text-neutral-500">
                         Dinoyo, Malang
                     </p>

@@ -1,6 +1,7 @@
 export interface Song {
     title: string;
-    artis: string;
+    artist: string;
     plays: number;
     duration: string;
+    href: string;
 }

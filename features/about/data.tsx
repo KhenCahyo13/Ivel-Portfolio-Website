@@ -4,7 +4,7 @@ import { IconCheck } from '@tabler/icons-react';
 export const notesGroups: NotesFolderGroup[] = [
     {
         title: 'iCloud',
-        folders: [{ name: 'About Khen', count: 5, selected: true }],
+        folders: [{ name: 'About Merryvelliane', count: 5, selected: true }],
     },
     {
         title: 'On My Mac',
