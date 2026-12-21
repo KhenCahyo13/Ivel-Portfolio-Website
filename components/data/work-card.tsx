@@ -1,7 +1,12 @@
 import { useId } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
+import {
+    AnimatedProgress,
+    Stagger,
+    StaggerItem,
+    ZoomReveal,
+} from '@/components/motion';
 import type { WorkCase } from '@/types/work';
 import Image from 'next/image';
 import { assets } from '@/lib/assets';
@@ -16,13 +21,15 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                     aria-labelledby={headingId}
                     className="flex flex-col gap-y-6"
                 >
-                    <Image
-                        src={assets.cover.platformMigration}
-                        alt="Platform Migration"
-                        width={2140}
-                        height={480}
-                        className="rounded-2xl"
-                    />
+                    <ZoomReveal className="rounded-2xl">
+                        <Image
+                            src={assets.cover.platformMigration}
+                            alt="Platform Migration"
+                            width={2140}
+                            height={480}
+                            className="h-auto w-full"
+                        />
+                    </ZoomReveal>
                     <header className="flex flex-col gap-y-2">
                         <div className="flex items-center justify-between">
                             <p className="text-[13px] tracking-widest text-muted-foreground uppercase">
@@ -39,9 +46,18 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                             {title}
                         </h2>
                     </header>
-                    <ol className="grid auto-rows-fr gap-4 md:grid-cols-4">
-                        {stages.map(({ label, text, stage }) => (
-                            <li key={stage} className="flex flex-col gap-y-4">
+                    <Stagger
+                        as="ol"
+                        delay={0.2}
+                        gap={0.12}
+                        className="grid auto-rows-fr gap-4 md:grid-cols-4"
+                    >
+                        {stages.map(({ label, text, stage }, index) => (
+                            <StaggerItem
+                                as="li"
+                                key={stage}
+                                className="flex flex-col gap-y-4"
+                            >
                                 <dl className="flex flex-1 flex-col gap-y-2 rounded-lg bg-secondary p-4">
                                     <dt className="text-xs tracking-widest text-muted-foreground uppercase">
                                         {label}
@@ -51,8 +67,9 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                                     </dd>
                                 </dl>
                                 <div className="flex flex-col gap-y-2">
-                                    <Progress
+                                    <AnimatedProgress
                                         value={100}
+                                        delay={0.7 + index * 0.45}
                                         className="h-2"
                                         aria-label={`${stage} stage progress`}
                                     />
@@ -60,24 +77,35 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                                         {stage}
                                     </span>
                                 </div>
-                            </li>
+                            </StaggerItem>
                         ))}
-                    </ol>
-                    <ul
+                    </Stagger>
+                    <Stagger
+                        as="ul"
                         aria-label="Tags"
+                        gap={0.07}
                         className="flex flex-wrap items-center gap-2"
                     >
                         {tags.map((tag) => (
-                            <li key={tag}>
+                            <StaggerItem
+                                as="li"
+                                key={tag}
+                                hidden={{ y: 0, scale: 0.6 }}
+                                transition={{
+                                    type: 'spring',
+                                    stiffness: 300,
+                                    damping: 18,
+                                }}
+                            >
                                 <Badge
                                     variant="outline"
                                     className="px-3 py-3 text-[13px]"
                                 >
                                     {tag}
                                 </Badge>
-                            </li>
+                            </StaggerItem>
                         ))}
-                    </ul>
+                    </Stagger>
                 </article>
             </CardContent>
         </Card>

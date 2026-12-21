@@ -5,6 +5,7 @@ import {
     IconLayoutSidebar,
     IconMail,
 } from '@tabler/icons-react';
+import { motion } from 'motion/react';
 import { ReactNode, useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -161,8 +162,17 @@ export const AppleNotesWindow = ({
                             </span>
                         </div>
                         <ul className="flex flex-col gap-y-1">
-                            {notes.map((note) => (
-                                <li key={note.id}>
+                            {notes.map((note, index) => (
+                                <motion.li
+                                    key={note.id}
+                                    initial={{ opacity: 0, x: -16 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{
+                                        duration: 0.5,
+                                        ease: [0.22, 1, 0.36, 1],
+                                        delay: 0.35 + index * 0.07,
+                                    }}
+                                >
                                     <a
                                         href={`#${note.id}`}
                                         aria-current={
@@ -172,20 +182,31 @@ export const AppleNotesWindow = ({
                                         }
                                         onClick={() => setActiveId(note.id)}
                                         className={cn(
-                                            'flex flex-col items-start gap-y-1 rounded-md px-4 py-2.5 text-left',
-                                            note.id === activeId
-                                                ? 'bg-primary/15'
-                                                : 'hover:bg-muted'
+                                            'relative flex flex-col items-start gap-y-1 rounded-md px-4 py-2.5 text-left',
+                                            note.id !== activeId &&
+                                                'hover:bg-muted'
                                         )}
                                     >
-                                        <span className="font-apple text-sm font-semibold">
+                                        {note.id === activeId && (
+                                            <motion.span
+                                                layoutId="note-active"
+                                                aria-hidden
+                                                className="absolute inset-0 rounded-md bg-primary/15"
+                                                transition={{
+                                                    type: 'spring',
+                                                    stiffness: 400,
+                                                    damping: 32,
+                                                }}
+                                            />
+                                        )}
+                                        <span className="relative font-apple text-sm font-semibold">
                                             {note.title}
                                         </span>
-                                        <div className="line-clamp-1 text-[13px] text-muted-foreground **:inline [&_:has(>svg)]:hidden [&_:is(p,li,h1,h2,h3,h4,div):not(:last-child)]:after:content-['_'] [&_[data-sep]:not(:last-child)]:after:content-[attr(data-sep)] [&_svg]:hidden">
+                                        <div className="relative line-clamp-1 text-[13px] text-muted-foreground **:inline [&_:has(>svg)]:hidden [&_:is(p,li,h1,h2,h3,h4,div):not(:last-child)]:after:content-['_'] [&_[data-sep]:not(:last-child)]:after:content-[attr(data-sep)] [&_svg]:hidden">
                                             {note.summary}
                                         </div>
                                     </a>
-                                </li>
+                                </motion.li>
                             ))}
                         </ul>
                     </nav>

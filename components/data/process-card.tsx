@@ -2,10 +2,12 @@ import { useId } from 'react';
 import { cn } from 'cn';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
+import { Pop } from '@/components/motion';
 import type { Process } from '@/types/process';
 
 interface ProcessCardProps extends Process {
     step: number;
+    delay?: number;
 }
 
 const ProcessCard = ({
@@ -15,6 +17,7 @@ const ProcessCard = ({
     tags,
     icon: Icon,
     color,
+    delay = 0,
 }: ProcessCardProps) => {
     const headingId = useId();
 
@@ -26,16 +29,18 @@ const ProcessCard = ({
                     className="flex flex-1 flex-col gap-y-4"
                 >
                     <header className="relative flex flex-col gap-y-4">
-                        <div
-                            aria-hidden
-                            className={cn(
-                                'relative flex size-12 items-center justify-center rounded-[14px] text-white shadow-sm ring-1 ring-black/5',
-                                'after:absolute after:inset-0 after:rounded-[inherit] after:bg-linear-to-b after:from-white/30 after:to-transparent',
-                                color
-                            )}
-                        >
-                            <Icon className="relative size-6" />
-                        </div>
+                        <Pop delay={delay + 0.2} rotate={-25} className="w-fit">
+                            <div
+                                aria-hidden
+                                className={cn(
+                                    'relative flex size-12 items-center justify-center rounded-[14px] text-white shadow-sm ring-1 ring-black/5',
+                                    'after:absolute after:inset-0 after:rounded-[inherit] after:bg-linear-to-b after:from-white/30 after:to-transparent',
+                                    color
+                                )}
+                            >
+                                <Icon className="relative size-6" />
+                            </div>
+                        </Pop>
                         <h2 id={headingId} className="text-lg font-semibold">
                             {title}
                         </h2>

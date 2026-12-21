@@ -1,4 +1,7 @@
+'use client';
+
 import { IconClock } from '@tabler/icons-react';
+import { motion } from 'motion/react';
 import { cn } from 'cn';
 import type { KanbanTask } from '@/types/kanban';
 
@@ -15,7 +18,12 @@ const KanbanCard = ({
     color,
     accent,
 }: KanbanCardProps) => (
-    <article className="flex flex-col gap-y-4 rounded-[20px] bg-card p-4 ring-1 ring-black/5 dark:ring-white/10">
+    <motion.article
+        initial={{ opacity: 0, scale: 0.9, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+        className="flex flex-col gap-y-4 rounded-[20px] bg-card p-4 ring-1 ring-black/5 dark:ring-white/10"
+    >
         <p className={cn('text-sm font-semibold', color)}>{category}</p>
         <h4 className="text-[16px] leading-snug font-medium">{title}</h4>
         <footer className="flex items-center justify-between">
@@ -39,7 +47,7 @@ const KanbanCard = ({
                 </time>
             </span>
         </footer>
-    </article>
+    </motion.article>
 );
 
 export default KanbanCard;

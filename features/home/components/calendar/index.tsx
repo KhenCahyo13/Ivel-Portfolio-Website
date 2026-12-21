@@ -2,6 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { calendarTask } from '../../data';
 import { cn } from 'cn';
 import { formatCalendarStatus } from '@/lib/sentences';
+import { CountUp, Stagger, StaggerItem } from '@/components/motion';
 
 const HomeCalendar = () => (
     <Card className="flex-1">
@@ -10,12 +11,17 @@ const HomeCalendar = () => (
                 <p className="font-apple font-semibold tracking-widest text-destructive">
                     THURSDAY
                 </p>
-                <span className="text-4xl font-medium md:text-5xl">17</span>
+                <CountUp
+                    value={17}
+                    className="text-4xl font-medium md:text-5xl"
+                />
             </div>
-            <ul className="my-4 flex flex-col gap-y-3">
+            <Stagger as="ul" delay={0.3} className="my-4 flex flex-col gap-y-3">
                 {calendarTask.map((task) => (
-                    <li
+                    <StaggerItem
+                        as="li"
                         key={task.title}
+                        hidden={{ x: -16, y: 0 }}
                         className="flex flex-col gap-y-0.5 border-l-4 pl-3"
                     >
                         <p className="font-medium text-muted-foreground">
@@ -33,9 +39,9 @@ const HomeCalendar = () => (
                         >
                             {formatCalendarStatus(task.status)}
                         </p>
-                    </li>
+                    </StaggerItem>
                 ))}
-            </ul>
+            </Stagger>
             <p className="text-[13px] text-muted-foreground">
                 3 tasks available today
             </p>

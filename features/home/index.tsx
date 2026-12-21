@@ -8,12 +8,15 @@ import HomeFavoriteSongs from './components/favorite-songs';
 import HomeFavoriteBooks from './components/favorite-books';
 import HomeDeliveredProjects from './components/delivered-projects';
 import HomeCommand from './components/command';
+import { Reveal } from '@/components/motion';
 
 const Home = () => (
-    <>
-        <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-2">
+        <Reveal>
             <HomeGreeting />
-            <div className="grid gap-4 md:grid-cols-2">
+        </Reveal>
+        <div className="grid gap-4 md:grid-cols-2">
+            <Reveal delay={0.1} scale={0.92} y={24}>
                 <Card className="flex-1 p-0">
                     <CardContent className="p-0">
                         <Image
@@ -26,21 +29,29 @@ const Home = () => (
                         />
                     </CardContent>
                 </Card>
+            </Reveal>
+            <Reveal delay={0.16}>
                 <HomeCalendar />
-                <div className="md:col-span-full">
-                    <HomeContact />
-                </div>
-            </div>
-            <HomeFavoriteSongs />
-            <div className="grid content-start gap-4 md:grid-cols-2">
-                <div className="md:col-span-full">
-                    <HomeFavoriteBooks />
-                </div>
-                <HomeDeliveredProjects />
-                <HomeCommand />
-            </div>
+            </Reveal>
+            <Reveal delay={0.24} className="md:col-span-full">
+                <HomeContact />
+            </Reveal>
         </div>
-    </>
+        <Reveal>
+            <HomeFavoriteSongs />
+        </Reveal>
+        <div className="grid content-start gap-4 md:grid-cols-2">
+            <Reveal className="md:col-span-full">
+                <HomeFavoriteBooks />
+            </Reveal>
+            <Reveal delay={0.08}>
+                <HomeDeliveredProjects />
+            </Reveal>
+            <Reveal delay={0.16}>
+                <HomeCommand />
+            </Reveal>
+        </div>
+    </div>
 );
 
 export default Home;

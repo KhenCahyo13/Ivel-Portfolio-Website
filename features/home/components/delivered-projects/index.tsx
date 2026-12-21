@@ -1,10 +1,16 @@
 import { CardSection } from '@/components/layouts';
+import { CountUp, Stagger, StaggerItem } from '@/components/motion';
 
 const HomeDeliveredProjects = () => (
     <CardSection title="Projects Delivered" icon="appleNotes">
-        <ul className="flex flex-col gap-y-2">
+        <Stagger as="ul" delay={0.2} className="flex flex-col gap-y-2">
             {Array.from({ length: 3 }).map((_, index) => (
-                <li key={index} className="flex items-center justify-between">
+                <StaggerItem
+                    as="li"
+                    key={index}
+                    hidden={{ x: -16, y: 0 }}
+                    className="flex items-center justify-between"
+                >
                     <div className="flex items-center gap-x-2">
                         <div
                             aria-hidden
@@ -12,10 +18,14 @@ const HomeDeliveredProjects = () => (
                         />
                         <span className="text-sm font-medium">Launch</span>
                     </div>
-                    <span className="text-sm font-semibold">10</span>
-                </li>
+                    <CountUp
+                        value={10}
+                        delay={0.3 + index * 0.1}
+                        className="text-sm font-semibold"
+                    />
+                </StaggerItem>
             ))}
-        </ul>
+        </Stagger>
         <p className="mt-6 text-sm text-muted-foreground">
             All totals are calculated starting in 2023
         </p>

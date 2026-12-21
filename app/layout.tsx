@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
+import { MotionProvider } from '@/components/motion';
 import { Navbar } from '@/components/layouts';
 
 // Runs before first paint so the page never flashes the wrong theme.
@@ -25,8 +26,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                 <script dangerouslySetInnerHTML={{ __html: themeScript }} />
             </head>
             <body className="flex min-h-screen flex-col gap-y-6 px-4 py-4 [--page-offset:8.125rem] md:px-12 lg:px-24">
-                <Navbar />
-                <main className="mt-6 flex flex-1 flex-col">{children}</main>
+                <MotionProvider>
+                    <Navbar />
+                    <main className="mt-6 flex flex-1 flex-col">
+                        {children}
+                    </main>
+                </MotionProvider>
             </body>
         </html>
     );

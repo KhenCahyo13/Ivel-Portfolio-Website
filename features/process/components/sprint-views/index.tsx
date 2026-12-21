@@ -1,6 +1,7 @@
 'use client';
 
 import { IconAlertTriangle, IconLayoutKanban } from '@tabler/icons-react';
+import { Reveal } from '@/components/motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SprintViewsProps } from './types';
 
@@ -33,8 +34,12 @@ const SprintViews = ({
                 </TabsList>
             </header>
             {overview}
-            <TabsContent value="board">{board}</TabsContent>
-            <TabsContent value="risks">{risks}</TabsContent>
+            <TabsContent value="board">
+                <Reveal y={10}>{board}</Reveal>
+            </TabsContent>
+            <TabsContent value="risks">
+                <Reveal y={10}>{risks}</Reveal>
+            </TabsContent>
         </Tabs>
     </section>
 );

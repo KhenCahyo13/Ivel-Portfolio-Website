@@ -3,15 +3,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import { assets } from '@/lib/assets';
 import { contactLinks } from '../../data';
 import { Separator } from '@/components/ui/separator';
+import { Pop, Stagger, StaggerItem } from '@/components/motion';
 
 const HomeContact = () => (
     <Card>
         <CardContent>
             <div className="flex flex-col md:flex-row md:items-center">
                 <div className="flex flex-col items-center gap-y-2">
-                    <Avatar className="size-14">
-                        <AvatarImage src={assets.profilePictures.khen} />
-                    </Avatar>
+                    <Pop>
+                        <Avatar className="size-14">
+                            <AvatarImage src={assets.profilePictures.khen} />
+                        </Avatar>
+                    </Pop>
                     <p className="font-apple text-lg font-semibold">
                         Khen Cahyo
                     </p>
@@ -23,9 +26,18 @@ const HomeContact = () => (
                     orientation="vertical"
                     className="my-6 md:mx-8 md:my-0 data-vertical:h-px data-vertical:w-full md:data-vertical:h-auto md:data-vertical:w-px"
                 />
-                <ul className="flex flex-1 items-center gap-x-2">
+                <Stagger
+                    as="ul"
+                    delay={0.3}
+                    className="flex flex-1 items-center gap-x-2"
+                >
                     {contactLinks.map((contact) => (
-                        <li key={contact.label} className="flex-1">
+                        <StaggerItem
+                            as="li"
+                            key={contact.label}
+                            hover={{ y: -3 }}
+                            className="flex-1"
+                        >
                             <a
                                 href={contact.href}
                                 className="flex w-full flex-col items-center gap-y-1 rounded-xl bg-card px-4 py-2 transition duration-200 hover:bg-muted"
@@ -35,9 +47,9 @@ const HomeContact = () => (
                                     {contact.label}
                                 </span>
                             </a>
-                        </li>
+                        </StaggerItem>
                     ))}
-                </ul>
+                </Stagger>
             </div>
         </CardContent>
     </Card>
