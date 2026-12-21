@@ -22,19 +22,11 @@ const menus = [
     },
     {
         label: 'Process',
-        href: '#',
+        href: '/process',
     },
     {
         label: 'Experience',
-        href: '#',
-    },
-    {
-        label: 'Skills',
-        href: '#',
-    },
-    {
-        label: 'Contact',
-        href: '#',
+        href: '/experience',
     },
 ];
 

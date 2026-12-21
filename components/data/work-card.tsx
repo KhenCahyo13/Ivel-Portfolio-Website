@@ -18,14 +18,14 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                 >
                     <Image
                         src={assets.cover.platformMigration}
-                        alt='Platform Migration'
+                        alt="Platform Migration"
                         width={2140}
                         height={480}
-                        className='rounded-2xl'
+                        className="rounded-2xl"
                     />
                     <header className="flex flex-col gap-y-2">
                         <div className="flex items-center justify-between">
-                            <p className="text-[13px] text-muted-foreground uppercase tracking-widest">
+                            <p className="text-[13px] tracking-widest text-muted-foreground uppercase">
                                 {caseLabel}
                             </p>
                             <time
@@ -43,7 +43,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                         {stages.map(({ label, text, stage }) => (
                             <li key={stage} className="flex flex-col gap-y-4">
                                 <dl className="flex flex-1 flex-col gap-y-2 rounded-lg bg-secondary p-4">
-                                    <dt className="text-muted-foreground uppercase text-xs tracking-widest">
+                                    <dt className="text-xs tracking-widest text-muted-foreground uppercase">
                                         {label}
                                     </dt>
                                     <dd className="text-base font-medium">
@@ -56,7 +56,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                                         className="h-2"
                                         aria-label={`${stage} stage progress`}
                                     />
-                                    <span className="text-muted-foreground uppercase text-xs tracking-widest">
+                                    <span className="text-xs tracking-widest text-muted-foreground uppercase">
                                         {stage}
                                     </span>
                                 </div>
@@ -69,7 +69,12 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                     >
                         {tags.map((tag) => (
                             <li key={tag}>
-                                <Badge variant="outline" className='px-3 py-3 text-[13px]'>{tag}</Badge>
+                                <Badge
+                                    variant="outline"
+                                    className="px-3 py-3 text-[13px]"
+                                >
+                                    {tag}
+                                </Badge>
                             </li>
                         ))}
                     </ul>
