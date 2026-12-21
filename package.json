@@ -13,6 +13,7 @@
         "@tabler/icons-react": "^3.59.0",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
+        "motion": "^15.0.3",
         "next": "16.5.1",
         "radix-ui": "^1.8.4",
         "react": "19.3.1",
