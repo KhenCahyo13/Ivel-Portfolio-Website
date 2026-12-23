@@ -1,5 +1,3 @@
-'use client';
-
 import { IconArrowUpLeft, IconPlayerPlayFilled } from '@tabler/icons-react';
 
 import { Card, CardContent } from '@/components/ui/card';
@@ -94,10 +92,7 @@ const HomeFavoriteSongs = () => (
                         {songs.map((item, index) => (
                             <TableRow
                                 key={index}
-                                className="border-0 hover:bg-muted cursor-pointer"
-                                onClick={() =>
-                                    (window.location.href = item.href)
-                                }
+                                className="relative border-0 hover:bg-muted has-focus-visible:bg-muted"
                             >
                                 <TableCell className="text-[13px] font-medium">
                                     {index + 1}
@@ -105,7 +100,14 @@ const HomeFavoriteSongs = () => (
                                 <TableCell>
                                     <div className="flex flex-col gap-y-0.5">
                                         <p className="text-[13px] font-medium">
-                                            {item.title}{' '}
+                                            <a
+                                                href={item.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="after:absolute after:inset-0"
+                                            >
+                                                {item.title}
+                                            </a>
                                         </p>
                                         <p className="text-xs text-muted-foreground">
                                             {item.artist}
