@@ -2,20 +2,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { calendarTask } from '../../data';
 import { cn } from 'cn';
 import { formatCalendarStatus } from '@/lib/sentences';
-import { CountUp, Stagger, StaggerItem } from '@/components/motion';
+import { Stagger, StaggerItem } from '@/components/motion';
+import HomeCalendarToday from './today';
 
 const HomeCalendar = () => (
     <Card className="flex-1">
         <CardContent>
-            <div className="flex flex-col gap-y-2">
-                <p className="font-apple font-semibold tracking-widest text-destructive">
-                    THURSDAY
-                </p>
-                <CountUp
-                    value={17}
-                    className="text-4xl font-medium md:text-5xl"
-                />
-            </div>
+            <HomeCalendarToday />
             <Stagger as="ul" delay={0.3} className="my-4 flex flex-col gap-y-3">
                 {calendarTask.map((task) => (
                     <StaggerItem
