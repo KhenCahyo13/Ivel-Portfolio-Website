@@ -18,7 +18,7 @@ const Home = () => (
         <div className="grid gap-4 md:grid-cols-2">
             <Reveal delay={0.1} scale={0.92} y={24}>
                 <Card className="flex-1 p-0">
-                    <CardContent className="p-0">
+                    <CardContent className="flex-1 p-0">
                         <Image
                             src={assets.profilePictures.potoo}
                             alt="Merryvelliane Profile Picture"
