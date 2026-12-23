@@ -10,6 +10,9 @@ export const assets = {
         appleBook: '/assets/logo/apple-book.png',
         appleNotes: '/assets/logo/apple-notes.png',
     },
+    sfx: {
+        mouseClick: '/assets/sfx/mouse-click.mp3',
+    },
     cover: {
         favoriteSongs: '/assets/cover/favorite-songs.jpeg',
         filosofiTeras: '/assets/cover/filosofi-teras.jpg',

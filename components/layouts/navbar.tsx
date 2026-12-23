@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { playClickSound } from '@/lib/sounds';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 
@@ -87,6 +88,7 @@ export const Navbar = () => {
                             >
                                 <Link
                                     href={menu.href}
+                                    onClick={playClickSound}
                                     aria-current={active ? 'page' : undefined}
                                 >
                                     {active && (
