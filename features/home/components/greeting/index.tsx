@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { SplitText, Stagger, StaggerItem } from '@/components/motion';
 import { IconChevronRight, IconDownload } from '@tabler/icons-react';
+import Link from 'next/link';
 
 const HomeGreeting = () => (
     <Card>
@@ -40,8 +41,10 @@ const HomeGreeting = () => (
                 </StaggerItem>
 
                 <StaggerItem className="mt-4 flex flex-col gap-y-2 md:flex-row md:items-center md:gap-x-2">
-                    <Button size="lg">
-                        View Works <IconChevronRight />
+                    <Button size="lg" asChild>
+                        <Link href="/work">
+                            View Works <IconChevronRight />
+                        </Link>
                     </Button>
                     <Button variant="outline" size="lg">
                         <IconDownload /> Download CV
