@@ -18,39 +18,42 @@ import {
 
 export const processSteps: Process[] = [
     {
-        title: 'Initiate',
+        title: 'Requirements',
         description:
-            'Agree on the problem, the sponsor, and what success means.',
-        tags: ['Charter'],
+            'Gather stakeholder needs and align on scope and priorities.',
+        tags: ['Scope'],
         icon: IconFlag,
         color: 'bg-indigo-400',
     },
     {
-        title: 'Plan',
+        title: 'Define',
         description:
-            'Break down scope, map risks, and set a realistic baseline.',
-        tags: ['Roadmap'],
+            'Write the PRD, business rules, user stories and acceptance criteria.',
+        tags: ['PRD'],
         icon: IconMap,
         color: 'bg-emerald-400',
     },
     {
-        title: 'Execute',
-        description: 'Keep work visible and clear blockers early.',
-        tags: ['Board'],
+        title: 'Design Review',
+        description:
+            'Check product designs against business requirements and give actionable feedback.',
+        tags: ['Feedback'],
         icon: IconBolt,
         color: 'bg-amber-400',
     },
     {
-        title: 'Release',
-        description: 'Check readiness, plan rollback, and communicate.',
-        tags: ['Charter'],
+        title: 'Development',
+        description:
+            'Assess effort with developers, run daily briefings and report blockers.',
+        tags: ['Sprint'],
         icon: IconRocket,
         color: 'bg-red-400',
     },
     {
-        title: 'Review',
-        description: 'Measure the outcome and keep what worked.',
-        tags: ['Retro'],
+        title: 'Testing',
+        description:
+            'Verify output against acceptance criteria and triage UAT findings.',
+        tags: ['UAT'],
         icon: IconRefresh,
         color: 'bg-violet-400',
     },
@@ -65,15 +68,15 @@ export const kanbanColumns: KanbanColumnData[] = [
         tasks: [
             {
                 category: 'QA',
-                title: 'Draft test plan',
-                assignee: 'DN',
+                title: 'Prepare UAT scenarios',
+                assignee: 'QA',
                 days: 2,
             },
             {
                 category: 'Product',
-                title: 'Define success metrics',
-                assignee: 'KC',
-                days: 3,
+                title: 'Review deferred enhancements',
+                assignee: 'PM',
+                days: 1,
             },
         ],
     },
@@ -84,15 +87,15 @@ export const kanbanColumns: KanbanColumnData[] = [
         accent: 'bg-sky-400',
         tasks: [
             {
-                category: 'Planning',
-                title: 'Break down scope',
-                assignee: 'KC',
-                days: 4,
+                category: 'Analysis',
+                title: 'Define workflow transitions',
+                assignee: 'PM',
+                days: 3,
             },
             {
-                category: 'Delivery',
-                title: 'Clear open blockers',
-                assignee: 'DN',
+                category: 'Design',
+                title: 'Review dashboard design',
+                assignee: 'PM',
                 days: 1,
             },
         ],
@@ -105,73 +108,73 @@ export const kanbanColumns: KanbanColumnData[] = [
         tasks: [
             {
                 category: 'Kick-off',
-                title: 'Align on the problem',
-                assignee: 'KC',
+                title: 'Align scope and priorities',
+                assignee: 'PM',
                 days: 1,
             },
             {
-                category: 'Planning',
-                title: 'Set the baseline',
-                assignee: 'DN',
+                category: 'Product',
+                title: 'Write the PRD',
+                assignee: 'PM',
+                days: 3,
+            },
+            {
+                category: 'Ops',
+                title: 'Set up Notion workspace',
+                assignee: 'PM',
                 days: 2,
-            },
-            {
-                category: 'Review',
-                title: 'Run the retro',
-                assignee: 'KC',
-                days: 1,
             },
         ],
     },
 ];
 
 export const sprint: Sprint = {
-    title: 'Sprint 14 - Billing cutover',
-    subtitle: 'Illustrative example - day 6 of 10',
+    title: 'HRIS & Internal Ops Sprint',
+    subtitle: 'Example board · highlights from my work',
     icon: IconTargetArrow,
     color: 'bg-indigo-400',
     stats: [
         {
             icon: IconCircleDashedCheck,
             color: 'bg-emerald-400',
-            value: '68%',
-            label: 'Points done',
+            value: '62',
+            label: 'UAT findings triaged',
         },
         {
             icon: IconCalendarClock,
             color: 'bg-indigo-400',
-            value: '4 days',
-            label: 'Left in sprint',
+            value: '4',
+            label: 'Projects on my PRD standard',
         },
         {
             icon: IconBarrierBlock,
             color: 'bg-rose-400',
-            value: '1',
-            label: 'Open blocker',
+            value: '2 hrs',
+            label: 'Meeting-minutes prep, was 4–5 hrs',
         },
     ],
     columns: kanbanColumns,
     risks: [
         {
-            title: 'Payment provider API rate limits',
-            owner: 'KC',
+            title: 'Requirements keep evolving',
+            owner: 'PM',
             severity: 'High',
             mitigation:
-                'Batch the cutover jobs and agree on a higher quota before release.',
+                'Assess effort with developers, then align stakeholders on scope, priorities and deferrals.',
         },
         {
-            title: 'Invoice data mismatch after import',
-            owner: 'DN',
+            title: 'Unclear implementation feasibility',
+            owner: 'PM',
             severity: 'Medium',
             mitigation:
-                'Run a dry-run reconciliation and review the diffs with finance.',
+                'Review system flows, data structures and integration needs with developers early.',
         },
         {
-            title: 'Rollback window is short',
-            owner: 'KC',
+            title: 'Users misread how a feature works',
+            owner: 'QA',
             severity: 'Low',
             mitigation:
-                'Rehearse the rollback twice and keep the old service warm.',
+                'Separate understanding items from bugs and change requests during UAT triage.',
         },
     ],
 };
