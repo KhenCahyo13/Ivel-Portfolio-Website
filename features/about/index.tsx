@@ -31,7 +31,7 @@ const About = () => (
                         </Pop>
                         <div className="mt-4 flex flex-col gap-y-2 md:mt-0">
                             <p className="text-sm tracking-widest text-muted-foreground uppercase">
-                                Fullstack Developer
+                                Project Manager
                             </p>
                             <h1 className="font-apple text-4xl leading-snug font-bold md:text-5xl">
                                 <SplitText delay={0.5}>
