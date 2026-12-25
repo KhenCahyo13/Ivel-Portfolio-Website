@@ -21,7 +21,7 @@ export const processSteps: Process[] = [
         title: 'Requirements',
         description:
             'Gather stakeholder needs and align on scope and priorities.',
-        tags: ['Scope'],
+        tags: ['Scope', 'Priorities'],
         icon: IconFlag,
         color: 'bg-indigo-400',
     },
@@ -29,7 +29,7 @@ export const processSteps: Process[] = [
         title: 'Define',
         description:
             'Write the PRD, business rules, user stories and acceptance criteria.',
-        tags: ['PRD'],
+        tags: ['PRD', 'User Stories'],
         icon: IconMap,
         color: 'bg-emerald-400',
     },
@@ -37,7 +37,7 @@ export const processSteps: Process[] = [
         title: 'Design Review',
         description:
             'Check product designs against business requirements and give actionable feedback.',
-        tags: ['Feedback'],
+        tags: ['Review', 'Feedback'],
         icon: IconBolt,
         color: 'bg-amber-400',
     },
@@ -45,7 +45,7 @@ export const processSteps: Process[] = [
         title: 'Development',
         description:
             'Assess effort with developers, run daily briefings and report blockers.',
-        tags: ['Sprint'],
+        tags: ['Sprint', 'Daily Briefing'],
         icon: IconRocket,
         color: 'bg-red-400',
     },
@@ -53,7 +53,7 @@ export const processSteps: Process[] = [
         title: 'Testing',
         description:
             'Verify output against acceptance criteria and triage UAT findings.',
-        tags: ['UAT'],
+        tags: ['UAT', 'Triage'],
         icon: IconRefresh,
         color: 'bg-violet-400',
     },

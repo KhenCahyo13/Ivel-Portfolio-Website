@@ -17,7 +17,8 @@ const tags = {
 
 type Tag = keyof typeof tags;
 
-const viewport = { once: true, margin: '0px 0px -8% 0px' } as const;
+// No bottom margin: items at the very end of a page could never pass it.
+const viewport = { once: true } as const;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 interface StaggerProps {

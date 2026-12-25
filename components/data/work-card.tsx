@@ -9,25 +9,31 @@ import {
 } from '@/components/motion';
 import type { WorkCase } from '@/types/work';
 import Image from 'next/image';
-import { assets } from '@/lib/assets';
 
-const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
+const WorkCard = ({
+    caseLabel,
+    year,
+    title,
+    cover,
+    stages,
+    tags,
+}: WorkCase) => {
     const headingId = useId();
 
     return (
         <Card>
-            <CardContent>
+            <CardContent className="@container flex flex-1 flex-col">
                 <article
                     aria-labelledby={headingId}
-                    className="flex flex-col gap-y-6"
+                    className="flex flex-1 flex-col gap-y-6"
                 >
                     <ZoomReveal className="rounded-2xl">
                         <Image
-                            src={assets.cover.platformMigration}
-                            alt="Platform Migration"
+                            src={cover}
+                            alt={`${title} cover`}
                             width={2140}
                             height={480}
-                            className="h-auto w-full"
+                            className="h-36 w-full object-cover object-left-top @2xl:h-auto"
                         />
                     </ZoomReveal>
                     <header className="flex flex-col gap-y-2">
@@ -50,7 +56,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                         as="ol"
                         delay={0.2}
                         gap={0.12}
-                        className="grid auto-rows-fr gap-4 md:grid-cols-4"
+                        className="grid auto-rows-fr gap-4 @2xs:grid-cols-2 @2xl:grid-cols-4"
                     >
                         {stages.map(({ label, text, stage }, index) => (
                             <StaggerItem
@@ -84,7 +90,7 @@ const WorkCard = ({ caseLabel, year, title, stages, tags }: WorkCase) => {
                         as="ul"
                         aria-label="Tags"
                         gap={0.07}
-                        className="flex flex-wrap items-center gap-2"
+                        className="mt-auto flex flex-wrap items-center gap-2"
                     >
                         {tags.map((tag) => (
                             <StaggerItem

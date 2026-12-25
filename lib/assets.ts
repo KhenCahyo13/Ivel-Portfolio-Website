@@ -16,6 +16,9 @@ export const assets = {
     cover: {
         favoriteSongs: '/assets/cover/favorite-songs.jpeg',
         filosofiTeras: '/assets/cover/filosofi-teras.jpg',
-        platformMigration: '/assets/cover/platform-migration.png',
+        prdStandard: '/assets/cover/prd-standard.svg',
+        uatTriage: '/assets/cover/uat-triage.svg',
+        meetingMinutes: '/assets/cover/meeting-minutes.svg',
+        fundingDashboards: '/assets/cover/funding-dashboards.svg',
     },
 };

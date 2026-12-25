@@ -9,12 +9,14 @@ const Work = () => (
             <Reveal
                 key={workCase.caseLabel}
                 delay={index * 0.1}
-                className="md:col-span-full"
+                // Rows repeat: one full-width card, then two side by side.
+                className={index % 3 === 0 ? 'md:col-span-full' : undefined}
             >
                 <WorkCard
                     caseLabel={workCase.caseLabel}
                     year={workCase.year}
                     title={workCase.title}
+                    cover={workCase.cover}
                     stages={workCase.stages}
                     tags={workCase.tags}
                 />
