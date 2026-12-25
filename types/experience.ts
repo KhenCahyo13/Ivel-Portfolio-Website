@@ -2,7 +2,10 @@ export interface ExperienceRole {
     role: string;
     company: string;
     period: string;
-    highlights: string[];
+    summary: string;
+    highlights?: string[];
+    /** Sub-sections inside one role, each with its own bullets. */
+    groups?: { title: string; highlights: string[] }[];
     current?: boolean;
 }
 

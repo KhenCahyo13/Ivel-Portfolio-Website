@@ -7,11 +7,21 @@ interface ExperienceCardProps extends ExperienceRole {
     delay?: number;
 }
 
+const Bullets = ({ items }: { items: string[] }) => (
+    <ul className="flex list-disc flex-col gap-y-2 pl-5 marker:text-muted-foreground">
+        {items.map((item) => (
+            <li key={item}>{item}</li>
+        ))}
+    </ul>
+);
+
 const ExperienceCard = ({
     role,
     company,
     period,
+    summary,
     highlights,
+    groups,
     current = false,
     delay = 0,
 }: ExperienceCardProps) => {
@@ -40,7 +50,7 @@ const ExperienceCard = ({
                 </Pop>
                 <article
                     aria-labelledby={headingId}
-                    className="grid gap-6 rounded-3xl bg-card p-6 ring-1 ring-foreground/10 md:grid-cols-[2fr_3fr] md:gap-8 md:p-7"
+                    className="grid items-start gap-6 rounded-3xl bg-card p-6 ring-1 ring-foreground/10 md:grid-cols-[2fr_3fr] md:gap-8 md:p-7"
                 >
                     <header className="flex flex-col gap-y-1">
                         <h2 id={headingId} className="text-xl font-semibold">
@@ -53,11 +63,19 @@ const ExperienceCard = ({
                             {period}
                         </p>
                     </header>
-                    <ul className="flex list-disc flex-col justify-center gap-y-2 pl-5 text-base marker:text-muted-foreground">
-                        {highlights.map((highlight) => (
-                            <li key={highlight}>{highlight}</li>
+                    <div className="flex flex-col gap-y-4 text-[15px]">
+                        <p className="leading-relaxed">{summary}</p>
+                        {highlights && <Bullets items={highlights} />}
+                        {groups?.map((group) => (
+                            <section
+                                key={group.title}
+                                className="flex flex-col gap-y-2"
+                            >
+                                <h3 className="font-semibold">{group.title}</h3>
+                                <Bullets items={group.highlights} />
+                            </section>
                         ))}
-                    </ul>
+                    </div>
                 </article>
             </Reveal>
         </li>

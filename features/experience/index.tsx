@@ -46,7 +46,9 @@ const Experience = () => (
                             role={experience.role}
                             company={experience.company}
                             period={experience.period}
+                            summary={experience.summary}
                             highlights={experience.highlights}
+                            groups={experience.groups}
                             current={experience.current}
                             delay={0.3 + index * 0.12}
                         />
